@@ -203,10 +203,9 @@ created your first BananaGUI application.
 
 ## Callbacks
 
-Our hello world program has a problem. If you close the window, you'll 
-notice that the main loop is still running! Unfortunately I don't have 
-good instructions for killing the program because it depends a lot on 
-which operating system you are using.
+Our hello world program has a problem. If you try to close the window, 
+the program just keeps running! Most wrappers should allow interrupting 
+the program normally by pressing Ctrl+C.
 
 So we need to improve the program to stop the mainloop when the user 
 closes the window. The mainloop module has a `quit()` function for 
@@ -499,7 +498,7 @@ def print_hi():
 ```
 
 That's awful! If we have 15 buttons that all do the same thing with 
-different texts we don't want to have 15 functions.
+different texts we need to define 15 functions.
 
 There's a better way. So far we have used the connect method like 
 `some_callback.connect(function)`, but we can also use it like 
@@ -511,7 +510,7 @@ There's a better way. So far we have used the connect method like
 ...
 >>> button = widgets.Button("Print hello")
 >>> button.on_click.connect(print_something, "Hello!")
->>> button.on_click.run()   # BananaGUI does print_something("Hello!")
+>>> button.on_click.run()   # BananaGUI runs print_something("Hello!")
 Hello!
 >>>
 ```
@@ -522,12 +521,12 @@ the print function directly:
 ```py
 >>> button = widgets.Button()
 >>> button.on_click.connect(print, "Hello!")
->>> button.on_click.run()     # BananaGUI does print("Hello!")
+>>> button.on_click.run()     # BananaGUI runs print("Hello!")
 Hello!
 >>>
 ```
 
-Now we can use a for loop to create a bunch of buttons easily:
+We can also use a for loop to create a bunch of buttons easily:
 
 ```py
 from bananagui import load_wrapper, mainloop, widgets
