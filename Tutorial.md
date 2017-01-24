@@ -565,4 +565,52 @@ Now our window has several buttons, and they all print different things.
 ## Message boxes
 
 Now we have buttons that we can click, but they still print to the 
-terminal! Other programs display message boxes instead.
+terminal! That's not good because we are making a GUI, and people expect 
+to get message boxes instead.
+
+The Dialog widget is a lot like the Window widget, and you can use it 
+to create message boxes when needed. But the `bananagui.msgbox` module 
+also includes handy functions for commonly used dialogs, and it's often 
+easiest to use that. This program displays a hello world message box 
+when the button is clicked:
+
+```py
+from bananagui import load_wrapper, mainloop, msgbox, widgets
+
+
+def say_hello(window):
+    response = msgbox.info(window, "Hello World!", ["OK"])
+    print("Got", repr(response))
+
+
+load_wrapper('tkinter', 'gtk3')
+
+window = widgets.Window("Test")
+button = widgets.Button("Click me")
+button.on_click.connect(say_hello, window)
+window.add(button)
+window.on_close.connect(mainloop.quit)
+mainloop.run()
+```
+
+The program runs like this:
+
+    ,-----------------------.
+    |  Test     | _ | o | X |
+    |-----------------------|
+    | ,-------------------. |
+    | |                 ,---------------.
+    | |     Click me    |  Test     | X |
+    | |       |\        |---------------|
+    | `-------|_\-------|               |
+    `----------|\-------|  Hello World! |
+                        |               |
+                        | ,-----------. |
+                        | |    OK     | |
+                        | `-----------' |
+                        `---------------'
+
+Most functions in the msgbox module return None if the user closes the
+dialog or whatever the user selected otherwise. So our program prints
+`Got None` or `Got 'OK'` depending on how we close the hello world
+dialog.
