@@ -255,6 +255,9 @@ window.on_close.connect(mainloop.quit)
 mainloop.run()
 ```
 
+See also [passing arguments to callback 
+functions](#passing-arguments-to-callback-functions).
+
 ## Bins
 
 What if we want to add two labels into one window? Try that out on the 
@@ -479,10 +482,8 @@ supposed to.
 
 ## Passing arguments to callback functions
 
-Sometimes it's useful to define one callback that does different things 
-depending on which arguments it gets. So if we want to make multiple 
-buttons that print different things, do we need to also define more than 
-one callback function?
+If we want to make multiple buttons that print different things, do we 
+also need to define multiple functions that print different things?
 
 ```py
 def print_hello():
