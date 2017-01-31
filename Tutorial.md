@@ -48,7 +48,7 @@ documentation contains ASCII art instead.
 The first thing we need to do is to import everything we need from 
 BananaGUI.
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 ```
 
@@ -58,7 +58,7 @@ that wrapper. We can also give it more than one name, and BananaGUI will
 try to load the first wrapper, and if it fails it will try the next one 
 and so on.
 
-```py
+```python
 load_wrapper('tkinter', 'gtk3')
 ```
 
@@ -88,7 +88,7 @@ The Window widget is used for creating windows, and Label is a widget
 for displaying text. We can create a window and add a label into it like 
 this:
 
-```py
+```python
 window = widgets.Window("Hello")
 label = widgets.Label("Hello World!")
 window.add(label)
@@ -97,7 +97,7 @@ window.add(label)
 You can also use the `>>>` prompt and the dummy wrapper to experiment 
 with these things.
 
-```py
+```python
 >>> from bananagui import load_wrapper, widgets
 >>> load_wrapper('dummy')
 >>> window = widgets.Window("Hello")
@@ -127,7 +127,7 @@ mainloop section](#the-main-loop).
 If you have a big project with many widgets, it may be useful to print a 
 tree of the widgets you have:
 
-```py
+```python
 >>> from bananagui import widgettree
 >>> widgettree.dump(window)
 bananagui.widgets.Window object, title='Hello', contains a child
@@ -141,7 +141,7 @@ When we created a window like `window = widgets.Window("Hello")`, the
 `"Hello"` wasn't thrown away. You can still get that or change the title 
 of the window to whatever you want using `window.title`.
 
-```py
+```python
 >>> window.title
 'Hello'
 >>> window.title = "New title"
@@ -154,7 +154,7 @@ of the window to whatever you want using `window.title`.
 
 The text of the label works the same way:
 
-```py
+```python
 >>> label.text = 'New text'
 >>> label
 <bananagui.widgets.Label object, text='New text'>
@@ -176,7 +176,7 @@ after setting everything up, we call `mainloop.run()` and wait for
 something to stop it. When it's running, we can be sure that the user 
 sees the widgets we created.
 
-```py
+```python
 mainloop.run()
 ```
 
@@ -187,7 +187,7 @@ a couple seconds to several hours.
 
 So now our code looks like this:
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
@@ -218,7 +218,7 @@ user does something.
 Our window has a callback called `on_close`, and it runs when the user 
 closes the window. Let's try it out on the `>>>` prompt.
 
-```py
+```python
 >>> from bananagui import load_wrapper, widgets
 >>> load_wrapper('dummy')
 >>> window = widgets.Window()
@@ -237,13 +237,13 @@ Usually you don't need to use the `run()` method yourself, BananaGUI
 calls it when the user does something and runs your callbacks. So let's 
 solve the window closing problem.
 
-```py
+```python
 window.on_close.connect(mainloop.quit)
 ```
 
 Now our code looks like this:
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
@@ -264,7 +264,7 @@ What if we want to add two labels into one window? Try that out on the
 `>>>` prompt, and you'll notice that the window doesn't like that at 
 all.
 
-```py
+```python
 >>> window = widgets.Window("Test")
 >>> window.add(widgets.Label("Test 1"))
 >>> window.add(widgets.Label("Test 2"))
@@ -282,7 +282,7 @@ this.
 You can get the child of a Bin widget after adding it using the `child` 
 attribute.
 
-```py
+```python
 >>> window.child
 <bananagui.widgets.Label object, text='Test 1'>
 >>>
@@ -290,7 +290,7 @@ attribute.
 
 Or you can get rid of the child using the `remove` method:
 
-```py
+```python
 >>> window
 <bananagui.widgets.Window object, title='BananaGUI Window', contains a child>
 >>> window.remove(window.child)
@@ -320,7 +320,7 @@ that creates a window like this:
 
 Here's the program.
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
@@ -340,7 +340,7 @@ each other, just like we wanted it to do.
 
 Let's print a tree of it:
 
-```py
+```python
 >>> window = widgets.Window("Box test")
 >>> box = widgets.Box()
 >>> box.append(widgets.Label("Label 1"))
@@ -359,7 +359,7 @@ method called `add`, but boxes have an `append` method instead. Lists
 also have a method called `append`, and this is not just a random 
 coincidence. Boxes actually behave like lists in many ways:
 
-```py
+```python
 >>> box[0]
 <bananagui.widgets.Label object, text='Label 1'>
 >>> box[1]
@@ -390,7 +390,7 @@ All we need to do is to make the box horizontal using
 `bananagui.HORIZONTAL`. The boxes are vertical by default because most 
 of the time we use vertical boxes more than horizontal boxes.
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets, HORIZONTAL
 
 load_wrapper('tkinter', 'gtk3')
@@ -413,7 +413,7 @@ want to have a button that does something when we click it.
 Creating a button is easy. It's a lot like creating a label, all we need 
 to do is `widgets.Button("some text")`.
 
-```py
+```python
 >>> button = widgets.Button("Click me!")
 >>> button
 <bananagui.widgets.Button object, text='Click me!'>
@@ -424,7 +424,7 @@ Button widgets have an `on_click` [callback](#callbacks), just like the
 `on_close` callback that windows have. It's ran when the button is 
 clicked, and it does nothing by default.
 
-```py
+```python
 >>> button.on_click
 <BananaGUI callback 'on_click' of bananagui.widgets.Button object>
 >>>
@@ -432,7 +432,7 @@ clicked, and it does nothing by default.
 
 So here's a program that prints hello when the user clicks the button:
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
@@ -485,7 +485,7 @@ supposed to.
 If we want to make multiple buttons that print different things, do we 
 also need to define multiple functions that print different things?
 
-```py
+```python
 def print_hello():
     print("Hello!")
 
@@ -505,7 +505,7 @@ There's a better way. So far we have used the connect method like
 `some_callback.connect(function)`, but we can also use it like 
 `some_callback.connect(function, arguments)`.
 
-```py
+```python
 >>> def print_something(thing):
 ...     print(thing)
 ...
@@ -519,7 +519,7 @@ Hello!
 Our `print_something` just prints whatever it gets, so we can also use 
 the print function directly:
 
-```py
+```python
 >>> button = widgets.Button()
 >>> button.on_click.connect(print, "Hello!")
 >>> button.on_click.run()     # BananaGUI runs print("Hello!")
@@ -529,7 +529,7 @@ Hello!
 
 We can also use a for loop to create a bunch of buttons easily:
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
@@ -575,7 +575,7 @@ also includes handy functions for commonly used dialogs, and it's often
 easiest to use that. This program displays a hello world message box 
 when the button is clicked:
 
-```py
+```python
 from bananagui import load_wrapper, mainloop, msgbox, widgets
 
 
