@@ -112,13 +112,6 @@ with these things.
 >>>
 ```
 
-BananaGUI has two kinds of widgets:
-
-- **Parent widgets** can have other widgets inside them. For example,
-    our window is a parent and that's why we can add a label into it.
-- **Child widgets** can be added to parent widgets. Our label is a child
-    widget.
-
 It's also possible to use other wrappers than `dummy` with the `>>>` 
 prompt, but the window might not show up at all, it may be unresponsive 
 or you may notice other problems. We'll learn more about this in [the 
