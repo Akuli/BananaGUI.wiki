@@ -380,16 +380,17 @@ It's also possible to add widgets next to each other:
     `---------------------------'
 
 All we need to do is to make the box horizontal using 
-`bananagui.HORIZONTAL`. The boxes are vertical by default because most 
-of the time we use vertical boxes more than horizontal boxes.
+`bananagui.Orient.HORIZONTAL`. The boxes are vertical by default
+because most of the time we use vertical boxes more than horizontal
+boxes.
 
 ```python
-from bananagui import load_wrapper, mainloop, widgets, HORIZONTAL
+from bananagui import Orient, load_wrapper, mainloop, widgets
 
 load_wrapper('tkinter', 'gtk3')
 
 window = widgets.Window("Test")
-box = widgets.Box(HORIZONTAL)
+box = widgets.Box(Orient.HORIZONTAL)
 box.append(widgets.Label("Label 1"))
 box.append(widgets.Label("Label 2"))
 window.add(box)
